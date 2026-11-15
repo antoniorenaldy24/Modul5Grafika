@@ -69,3 +69,91 @@ Catatan kronologis perubahan file, implementasi, dan pengujian aktual.
 9. Investigasi Temuan D3 & D4:
    - D3 dikonfirmasi: `app.js` tidak memperbarui teks panel info aktif saat toggle bahasa diklik jika panel sudah terbuka.
    - D4 dikonfirmasi: `<model-viewer>` v3.5.0 secara internal mereduksi opasitas hotspot terhalang menjadi `opacity: 0.25` daripada menambahkan kelas `.hidden`.
+
+---
+
+## [2026-11-15] — Fase 2: Preliminary Study
+
+### Ditambahkan (Added)
+- `laporan/01_preliminary_study.md`:
+  - Penyelesaian komprehensif seluruh pertanyaan Q1.(a)–(c), Q2.(a)–(c), Q3.(a)–(c), Q4.(a)–(d), dan Q5 (panjang >5.000 kata, melebihi syarat minimal 4 halaman spasi 1.5).
+  - Derivasi manual lengkap E1 dan E2 yang cocok dengan kode.
+  - Perumusan hukum Beer-Lambert, partisi konveks transmitansi, dan analisis matematis bencana $\sigma < 0$.
+  - Penjelasan metode finite difference sebelum rujukan kode.
+  - Riset faktual bertanggal untuk protes ArtStation (Desember 2022) dan scan Nefertiti (2016) dengan URL riil.
+  - Diagram ASCII untuk ray generation dan volume compositing, serta registri placeholder P-01, P-02, P-03.
+- Commit Git: `748829e` (*"docs(prelim): complete Preliminary Study Q1-Q5 with derivations and incident analysis (Phase 2)"*).
+
+---
+
+## [2026-11-15] — Fase 3: Lab Implementation
+
+### Ditambahkan & Dimodifikasi (Added & Modified)
+- **Lab 1:**
+  - `check_provenance.py`: Linter otomatis pemeriksaan metadata lisensi pada `README.md`.
+  - `lab1_my_pixel_ray.py`: Skrip perhitungan ray kamera ponsel pengguna untuk piksel $(3000, 1000)$ ($f_\text{px} = 2797.900\text{ px}$), menghasilkan arah $(0.3269, 0.1701, -0.9296)$ presisi $\ge 3$ desimal.
+- **Lab 2:**
+  - `nerf_toy.py`:
+    - Menambahkan bentuk adegan asli: Altar Perwara Pendamping ($x, z \in [0.58, 0.82], y \in [-0.60, -0.15]$, warna terracotta `(0.85, 0.40, 0.22)`) dalam batas $[-1, 1]^3$.
+    - Menambahkan parameter `sigma_init: float = 0.0` pada `VoxelGrid` (mempertahankan default 0.0).
+  - `lab2_break_gradient.py`: Pengujian gradien *break-it-on-purpose* yang membuktikan galat melonjak ke $0.191$ saat suku akumulasi sufiks dihilangkan.
+  - `lab2_sigma_init_sweep.py`: Sapuan inisialisasi $\sigma_\text{raw} \in \{-5.0, -2.0, 0.0, 2.0\}$ untuk memvalidasi pitfall crushed-gradient secara numerik.
+  - `lab2_third_view.py`: Sapuan penambahan sudut pandang ke-3 untuk memulihkan novel view PSNR.
+  - `tests.py`: Memperluas pengujian dari 17 menjadi **20 pemeriksaan unit test**:
+    - `test_voxel_grid_sigma_init_extension()`
+    - `test_own_scene_shape_bounds()`
+    - `test_break_gradient_catches_bug()`
+- **Lab 3:**
+  - `ar_app/app.js`: Memperbaiki bug D3 sehingga tombol toggle bahasa secara dinamis memperbarui teks panel info yang sedang terbuka tanpa perlu mengetuk ulang hotspot.
+  - `ar_app/style.css`: Menambahkan transisi opasitas halus pada oklusi hotspot.
+  - `ar_app/verify_ar_app.py`: Memperbarui pengujian untuk memvalidasi perbaikan D3 dan mengalihkan penyimpanan bukti ke `evidence/lab3/` tanpa merusak tangkapan layar bawaan.
+  - `.github/workflows/pages.yml`: Alur kerja GitHub Actions untuk publikasi otomatis `ar_app/` ke GitHub Pages via HTTPS.
+  - `reproduce_from_clean.md`: Panduan replikasi mandiri langkah demi langkah.
+- Commit Git: `aca61ee` (*"feat(lab1-3): implement phone ray, scene extension, gradient break-it, pitfall sweeps, occlusion testing, and D3 fix"*).
+
+---
+
+## [2026-11-15] — Fase 4: Experiment & Validation
+
+### Hasil Pengujian Aktual Pasca-Modifikasi
+1. **Regenerasi Capture Adegan Baru (`capture.py`):**
+   - Sukses merender 8 view adegan yang memuat candi dan altar perwara.
+   - Bukti tersimpan di `evidence/lab2/capture.txt` dan `data/pusaka_capture/`.
+2. **Pelatihan NeRF Toy pada Adegan Baru (`fit_nerf_toy.py`):**
+   - MSE turun dari $0.13652$ ke $0.00989$ (800 iterasi).
+   - Rata-rata PSNR sudut latih: **$20.21\text{ dB}$**.
+   - Held-out novel view ($22.5^\circ$) PSNR: **$14.61\text{ dB}$**.
+   - Bukti tersimpan di `evidence/lab2/fit_nerf_toy.txt` dan `evidence/lab2/novel_view_*.ppm`.
+3. **Pemeriksaan Diagnose-and-Fix (`nerf_bug.py`):**
+   - BUGGY (2 views $[0^\circ, 20^\circ]$): novel view ($190^\circ$) PSNR $= 9.35\text{ dB}$.
+   - FIXED (8 views spread): novel view ($190^\circ$) PSNR $= 11.99\text{ dB}$.
+   - Selisih peningkatan novel view: **$+2.64\text{ dB}$** (memenuhi syarat $> 1.0\text{ dB}$).
+   - Bukti tersimpan di `evidence/lab2/nerf_bug_output.txt` dan `evidence/lab2/bug_novel_*.ppm`.
+4. **Sapuan Pitfall $\sigma_\text{raw}$ (`lab2_sigma_init_sweep.py`):**
+   - $\sigma_\text{init} = -5.0 \implies$ MSE akhir $0.06012$, PSNR $12.21\text{ dB}$ (terhambat $\text{sigmoid}(-5) \approx 0.0067$).
+   - $\sigma_\text{init} = 0.0 \implies$ MSE akhir $0.01755$, PSNR $17.56\text{ dB}$ (konvergensi optimal).
+   - Bukti tersimpan di `evidence/lab2/sigma_init_sweep.csv`.
+5. **Sapuan View Ke-3 (`lab2_third_view.py`):**
+   - Sudut $160^\circ$ memulihkan novel view PSNR hingga $11.42\text{ dB}$ (keuntungan $+2.07\text{ dB}$ di atas baseline 2-view).
+   - Bukti tersimpan di `evidence/lab2/third_view_sweep.csv`.
+6. **Prediksi dan Pengujian Oklusi Hotspot:**
+   - Komitmen prediksi tertulis di `laporan/prediksi_oklusi.md` di-commit sebelum pengujian: `5276d70`.
+   - Uji Playwright `lab3_occlusion_test.py` membuktikan relief panel ter-occlude pada sudut belakang ($180^\circ$, $215^\circ$) dan samping berlawanan ($270^\circ$) dengan reduksi opasitas ke $0.25$, sedangkan stupa di puncak tetap terlihat $1.0$ dari seluruh sudut.
+   - Bukti tersimpan di `evidence/lab3/occlusion_test.txt`.
+7. **Simulasi Clean-Clone:**
+   - Kloning ke direktori sementara membuktikan seluruh 20 test suite lulus dan model GLB teregenerasi secara identik.
+   - Bukti tersimpan di `evidence/lab3/clean_clone_transcript.txt`.
+
+---
+
+## [2026-11-15] — Fase 5 & 6: Analysis Assignment & Documentation
+
+### Ditambahkan & Diperbarui (Added & Updated)
+- `laporan/02_laporan_analisis.md`:
+  - Laporan analisis terstruktur resmi (>6.900 kata) mencakup Bab 0 s.d. 7, Matriks Penelusuran Tugas, dan Registri Placeholder Gambar L1-01 s.d. L3-11.
+  - Seluruh data numerik merujuk langsung pada bukti transkrip nyata.
+  - Memuat 4 batasan konkret (*limitations*) dan satu paragraf integrasi capstone Modul 3/4.
+- `README.md`:
+  - Diperbarui secara menyeluruh: membersihkan rujukan usang, menyertakan tabel perintah lengkap, menambahkan blok resmi `Provenance & License` yang lulus linter `check_provenance.py`, dan menyajikan tabel verifikasi host pengguna aktual.
+- `decision_log.md`:
+  - Dilengkapi entri keputusan desain DL-001 s.d. DL-011.
