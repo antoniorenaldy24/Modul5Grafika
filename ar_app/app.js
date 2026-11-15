@@ -22,6 +22,7 @@
   let lang = "en";          // "en" | "id"
   let quizMode = false;
   let hotspots = [];
+  let currentHotspot = null;
   let quizTarget = null;
   let quizScore = { correct: 0, attempts: 0 };
 
@@ -30,12 +31,14 @@
   }
 
   function showInfo(hotspot) {
+    currentHotspot = hotspot;
     infoTitle.textContent = t(hotspot, "name");
     infoText.textContent = t(hotspot, "text");
     infoPanel.hidden = false;
   }
 
   function hideInfo() {
+    currentHotspot = null;
     infoPanel.hidden = true;
   }
 
@@ -76,14 +79,6 @@
     button.textContent = "+";
     button.setAttribute("aria-label", hotspot.name_en);
 
-    const label = document.createElement("div");
-    label.className = "hotspot-annotation";
-    label.slot = `hotspot-${hotspot.id}`; // model-viewer also supports a second slotted annotation
-    label.dataset.position = hotspot.position.join(" ");
-    label.dataset.normal = hotspot.normal.join(" ");
-    label.textContent = hotspot.name_en;
-    label.hidden = true; // shown only via CSS ::after in a richer build; kept simple here
-
     button.addEventListener("click", () => handleHotspotClick(hotspot));
     return button;
   }
@@ -106,8 +101,12 @@
   langToggle.addEventListener("click", () => {
     lang = lang === "en" ? "id" : "en";
     langToggle.textContent = lang === "en" ? "EN / ID" : "ID / EN";
-    if (!infoPanel.hidden && quizTarget) {
-      // refresh any open panel text in the new language
+    if (!infoPanel.hidden && currentHotspot) {
+      // dynamically re-render open panel in the swapped language (fix D3)
+      infoTitle.textContent = t(currentHotspot, "name");
+      infoText.textContent = t(currentHotspot, "text");
+    }
+    if (quizTarget) {
       quizTargetEl.textContent = t(quizTarget, "name");
     }
   });

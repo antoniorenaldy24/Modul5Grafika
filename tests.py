@@ -11,8 +11,9 @@ import numpy as np
 
 from ray_generator import running_example as ray_running_example
 from volume_render import running_example as vr_running_example
-from nerf_toy import VoxelGrid, render_grid, backward_grid, ring_camera
+from nerf_toy import VoxelGrid, render_grid, backward_grid, ring_camera, _EXTRA_SHAPES
 import nerf_bug
+import lab2_break_gradient
 
 _checks = 0
 
@@ -109,9 +110,45 @@ def test_view_coverage_diagnose_and_fix():
     _checks += 1
 
 
+def test_voxel_grid_sigma_init_extension():
+    # 1. Default sigma_init=0.0 must be identically zeros (backward compatible)
+    grid_default = VoxelGrid(resolution=4, seed=0)
+    assert np.all(grid_default.sigma_raw == 0.0), "default sigma_raw must be all zeros"
+    # 2. Custom sigma_init must populate the buffer
+    grid_custom = VoxelGrid(resolution=4, seed=0, sigma_init=-2.5)
+    assert np.all(grid_custom.sigma_raw == -2.5), "custom sigma_init must populate grid"
+    print("[ok] VoxelGrid sigma_init extension (default backward-compatible & custom)")
+    global _checks
+    _checks += 1
+
+
+def test_own_scene_shape_bounds():
+    # Extra companion shapes must exist and lie strictly within [-1.0, 1.0]^3 extent
+    assert len(_EXTRA_SHAPES) > 0, "expected at least one extra companion shape"
+    for xlo, xhi, zlo, zhi, ylo, yhi, _ in _EXTRA_SHAPES:
+        assert -1.0 <= xlo < xhi <= 1.0, f"x bounds [{xlo}, {xhi}] out of range [-1, 1]"
+        assert -1.0 <= zlo < zhi <= 1.0, f"z bounds [{zlo}, {zhi}] out of range [-1, 1]"
+        assert -1.0 <= ylo < yhi <= 1.0, f"y bounds [{ylo}, {yhi}] out of range [-1, 1]"
+    print(f"[ok] own scene shapes bounded within [-1, 1]^3 ({len(_EXTRA_SHAPES)} extra shapes verified)")
+    global _checks
+    _checks += 1
+
+
+def test_break_gradient_catches_bug():
+    # Deliberately broken backward pass MUST fail with max_err >= 1e-6
+    err_broken = lab2_break_gradient.run_gradient_check(break_it=True)
+    assert err_broken >= 1e-6, f"broken gradient should fail threshold, got {err_broken:.2e}"
+    print(f"[ok] break-it-on-purpose test hard-fails as expected (max_err = {err_broken:.2e} >= 1e-6)")
+    global _checks
+    _checks += 1
+
+
 if __name__ == "__main__":
     test_ray_generator()
     test_volume_render()
     test_backward_matches_finite_difference()
     test_view_coverage_diagnose_and_fix()
+    test_voxel_grid_sigma_init_extension()
+    test_own_scene_shape_bounds()
+    test_break_gradient_catches_bug()
     print(f"\nALL CHECKS PASSED ({_checks} ok)")

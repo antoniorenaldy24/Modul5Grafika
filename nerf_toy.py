@@ -31,6 +31,11 @@ _TIERS = [
     (0.40, 0.40, -0.20, 0.30, (0.45, 0.40, 0.38)),
     (0.15, 0.15, 0.30, 0.80, (0.78, 0.64, 0.20)),
 ]
+# Extra companion shape (Lab 2.1b): Altar Perwara Pendamping at the (+x, +z) corner
+_EXTRA_SHAPES = [
+    # (x_lo, x_hi, z_lo, z_hi, y_lo, y_hi, color)
+    (0.58, 0.82, 0.58, 0.82, -0.60, -0.15, (0.85, 0.40, 0.22)),
+]
 SCENE_SIGMA = 15.0  # opaque enough that a handful of samples suffices
 
 
@@ -45,6 +50,12 @@ def scene_density_color(points: np.ndarray):
         sigma = np.where(inside, SCENE_SIGMA, sigma)
         for k in range(3):
             color[..., k] = np.where(inside, c[k], color[..., k])
+    # Add original companion shape (Lab 2.1b)
+    for xlo, xhi, zlo, zhi, ylo, yhi, c in _EXTRA_SHAPES:
+        inside_extra = (x >= xlo) & (x <= xhi) & (z >= zlo) & (z <= zhi) & (y >= ylo) & (y <= yhi)
+        sigma = np.where(inside_extra, SCENE_SIGMA, sigma)
+        for k in range(3):
+            color[..., k] = np.where(inside_extra, c[k], color[..., k])
     return sigma, color
 
 
@@ -137,17 +148,18 @@ def psnr(a, b, data_range=1.0):
 # ---------------------------------------------------------------------------
 
 class VoxelGrid:
-    def __init__(self, resolution=10, extent=1.0, seed=0):
+    def __init__(self, resolution=10, extent=1.0, seed=0, sigma_init: float = 0.0):
         rng = np.random.default_rng(seed)
         self.res = resolution
         self.extent = extent
+        self.sigma_init = sigma_init
         # raw (pre-activation) parameters. sigma_raw starts at 0 (softplus(0)
         # = ln2, sigmoid(0) = 0.5) deliberately -- a very negative start
         # (an "empty" scene) crushes the gradient through softplus'(x) =
         # sigmoid(x) to near zero, and training never escapes it. Starting
         # neutral keeps the gradient signal alive from step 0 (see
         # README.md "Notes on fixes applied while verifying").
-        self.sigma_raw = np.zeros((resolution, resolution, resolution))
+        self.sigma_raw = np.full((resolution, resolution, resolution), sigma_init, dtype=float)
         self.color_raw = rng.normal(0.0, 0.01, size=(resolution, resolution, resolution, 3))
         self.sigma_grad = np.zeros_like(self.sigma_raw)
         self.color_grad = np.zeros_like(self.color_raw)

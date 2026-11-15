@@ -78,10 +78,9 @@ def main():
               not page.evaluate("document.getElementById('info-panel').hidden") and len(title) > 0)
 
         page.click("#lang-toggle")
-        page.click("button[slot='hotspot-stupa']")
         page.wait_for_timeout(300)
         title_id = page.inner_text("#info-title")
-        check(f"language toggle changes the panel text ('{title}' -> '{title_id}')", title != title_id)
+        check(f"language toggle updates the open panel without re-clicking ('{title}' -> '{title_id}')", title != title_id)
 
         page.click("#info-close")
         page.click("#quiz-toggle")
@@ -90,7 +89,10 @@ def main():
         check(f"quiz mode picks a target ('{quiz_target}')",
               not page.evaluate("document.getElementById('quiz-banner').hidden") and len(quiz_target) > 0)
 
-        page.screenshot(path=os.path.join(SCREENSHOT_DIR, "m5_ar_overview.png"))
+        # Save to evidence/lab3/ rather than overwriting starter screenshots (Decision DL-002)
+        out_shot = os.path.join(HERE, "..", "evidence", "lab3", "verify_ar_headless.png")
+        os.makedirs(os.path.dirname(out_shot), exist_ok=True)
+        page.screenshot(path=out_shot)
         check("no uncaught JS errors on the page", len(page_errors) == 0)
 
         browser.close()
