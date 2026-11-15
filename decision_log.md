@@ -112,9 +112,19 @@ Dokumen ini mencatat seluruh keputusan desain, temuan audit kode vs modul, alter
 
 ---
 
-## DL-011 — Format Laporan Akhir (Dua Dokumen Markdown)
+## DL-011 — Format Laporan Awal (Dua Dokumen Markdown Terpisah)
 - **Konteks/masalah:** Pembagian laporan antara Preliminary Study (dikumpulkan sebelum lab) dan Laporan Analisis Lab 1–3 + Analysis Assignment.
-- **Keputusan:** Membagi menjadi dua file:
+- **Keputusan:** Awalnya membagi menjadi dua file:
   1. `laporan/01_preliminary_study.md`: Menjawab Q1–Q5 lengkap dengan rumus KaTeX, diagram teks ASCII, dan placeholder gambar P-01..P-03.
   2. `laporan/02_laporan_analisis.md`: Menjawab Lab 1–3 dan A1–A5 sesuai hierarki resmi PDF h.28.
-- **Konsekuensi/dampak:** Struktur rapi, siap dikonversi ke dokumen Word atau PDF.
+- **Konsekuensi/dampak:** Struktur rapi, namun membutuhkan penggabungan jika pengguna menghendaki satu laporan utuh.
+
+---
+
+## DL-012 — Format Laporan Tunggal Tanya Jawab Terpadu (Unified Q&A Practicum Report)
+- **Konteks/masalah:** Permintaan pengguna untuk menyatukan seluruh laporan dari Tugas Pendahuluan (Q1–Q5), Pelaksanaan Lab (Lab 1–3), hingga Tugas Analisis (A1–A5) ke dalam satu berkas laporan komprehensif berformat tanya-jawab (Q&A). Instruksi spesifik meminta agar jawaban dijabarkan secara ringkas dan padat untuk bagian Lab dan Analisis, namun diberikan ruang lebih mendalam dan detail untuk Bagian Tugas Pendahuluan (Preliminary Study).
+- **Alternatif yang dipertimbangkan:**
+  1. Menggabungkan kedua dokumen secara mentah tanpa penyesuaian gaya bahasa atau redundansi.
+  2. Menyusun dokumen terpadu baru `laporan/laporan_praktikum_modul5.md` yang mengadopsi format Tanya-Jawab murni, menyajikan Bagian I (Q1–Q5) secara mendalam lengkap dengan derivasi matematis dan tinjauan etika historis bertanggal, serta menyajikan Bagian II (Lab 1–3) dan Bagian III (A1–A5) secara ringkas, padat, berbasis fakta transkrip aktual, dilengkapi Matriks Penelusuran Tugas dan 27 Placeholder Gambar terstandarisasi.
+- **Keputusan & alasan:** Memilih Alternatif 2. Dokumen terpadu ini mempermudah pembacaan, penilaian asisten, dan konversi ke format `.docx`/PDF tugas akhir praktikum tanpa mengorbankan ketelitian teknis sedikit pun.
+- **Konsekuensi/dampak:** File `laporan/laporan_praktikum_modul5.md` menjadi artefak laporan utama, sementara `01_preliminary_study.md` dan `02_laporan_analisis.md` tetap dipertahankan sebagai dokumen modular pendukung.

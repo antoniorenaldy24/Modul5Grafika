@@ -157,3 +157,17 @@ Catatan kronologis perubahan file, implementasi, dan pengujian aktual.
   - Diperbarui secara menyeluruh: membersihkan rujukan usang, menyertakan tabel perintah lengkap, menambahkan blok resmi `Provenance & License` yang lulus linter `check_provenance.py`, dan menyajikan tabel verifikasi host pengguna aktual.
 - `decision_log.md`:
   - Dilengkapi entri keputusan desain DL-001 s.d. DL-011.
+
+---
+
+## [2026-11-15] — Fase 7: Unified Q&A Practicum Report
+
+### Ditambahkan & Diperbarui (Added & Updated)
+- `laporan/laporan_praktikum_modul5.md`:
+  - Penggabungan utuh seluruh komponen laporan praktikum ke dalam format terpadu Tanya-Jawab (Q&A):
+    - **Bagian I:** Tugas Pendahuluan (Q1–Q5) secara mendalam, lengkap dengan perumusan KaTeX, diagram ASCII ray & volume compositing, dan tinjauan etika bertanggal.
+    - **Bagian II:** Pelaksanaan Praktikum (Lab 1, Lab 2, Lab 3) yang disajikan secara ringkas, padat, dan berbasis angka faktual host pengguna.
+    - **Bagian III:** Tugas Analisis (A1–A5) yang menjawab seluruh kewajiban rubrik secara tajam dan terukur.
+    - **Lampiran A & B:** Matriks Penelusuran Tugas (Traceability Matrix) dan Registri 27 Placeholder Gambar Terstandarisasi.
+- `decision_log.md`:
+  - Menambahkan entri DL-012 mencatat rasionalisasi format laporan tunggal terpadu tanya-jawab.
