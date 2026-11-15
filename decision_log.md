@@ -128,3 +128,14 @@ Dokumen ini mencatat seluruh keputusan desain, temuan audit kode vs modul, alter
   2. Menyusun dokumen terpadu baru `laporan/laporan_praktikum_modul5.md` yang mengadopsi format Tanya-Jawab murni, menyajikan Bagian I (Q1–Q5) secara mendalam lengkap dengan derivasi matematis dan tinjauan etika historis bertanggal, serta menyajikan Bagian II (Lab 1–3) dan Bagian III (A1–A5) secara ringkas, padat, berbasis fakta transkrip aktual, dilengkapi Matriks Penelusuran Tugas dan 27 Placeholder Gambar terstandarisasi.
 - **Keputusan & alasan:** Memilih Alternatif 2. Dokumen terpadu ini mempermudah pembacaan, penilaian asisten, dan konversi ke format `.docx`/PDF tugas akhir praktikum tanpa mengorbankan ketelitian teknis sedikit pun.
 - **Konsekuensi/dampak:** File `laporan/laporan_praktikum_modul5.md` menjadi artefak laporan utama, sementara `01_preliminary_study.md` dan `02_laporan_analisis.md` tetap dipertahankan sebagai dokumen modular pendukung.
+
+---
+
+## DL-013 — Otomasi Pembangkitan Gambar Teknis & Pemisahan Bukti Fisik (`generate_report_figures.py`)
+- **Konteks/masalah:** Pengguna menanyakan apakah seluruh gambar laporan dapat dibuatkan secara otomatis melalui skrip Python.
+- **Alternatif yang dipertimbangkan:**
+  1. Menolak dan meminta pengguna mengambil 100% dari 27 gambar secara manual satu per satu.
+  2. Membuat gambar palsu untuk seluruh item termasuk memalsukan foto kamera ponsel fisik.
+  3. Mengotomasi seluruh gambar komputasi/teknis (diagram vektor, plot kurva MSE, komparasi citra PPM, tangkapan layar antarmuka Web AR via Playwright, dan kartu terminal PowerShell berbasis transkrip nyata), sembari secara tegas memisahkan 4 item fisik/otentikasi pribadi (foto kertas coretan tangan L1-03, foto kamera ponsel sesi AR L3-07, foto skala pembanding fisik L3-08, dan screenshot peramban URL HTTPS GitHub Pages L3-10) agar tetap diambil langsung oleh pengguna.
+- **Keputusan & alasan:** Memilih Alternatif 3. Ini memberikan efisiensi maksimal bagi pengguna (menghemat waktu pembuatan 21 gambar visual teknis) sekaligus melindungi integritas akademik mahasiswa saat sidang lisan (viva) yang menuntut keaslian bukti fisik perangkat.
+- **Konsekuensi/dampak:** Dibuat skrip `generate_report_figures.py`. Berhasil menghasilkan 21 berkas PNG berkualitas tinggi langsung ke direktori `evidence/`. Pengguna hanya perlu melengkapi 4 foto/tangkapan layar fisik.

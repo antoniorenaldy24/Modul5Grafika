@@ -171,3 +171,17 @@ Catatan kronologis perubahan file, implementasi, dan pengujian aktual.
     - **Lampiran A & B:** Matriks Penelusuran Tugas (Traceability Matrix) dan Registri 27 Placeholder Gambar Terstandarisasi.
 - `decision_log.md`:
   - Menambahkan entri DL-012 mencatat rasionalisasi format laporan tunggal terpadu tanya-jawab.
+
+---
+
+## [2026-11-15] — Fase 8: Automated Report Figure Generation
+
+### Ditambahkan (Added)
+- `generate_report_figures.py`:
+  - Skrip otomasi cerdas pembangkit 21 gambar teknis berbasis data dan transkrip nyata:
+    - **Diagram Vektor Teknis:** `prelim_ray_diagram.png` (P-01), `prelim_compositing_diagram.png` (P-02), `prelim_gradcheck_flow.png` (P-03).
+    - **Komposit Visual Adegan Asli & NeRF:** `lab2_own_shape_views.png` (L2-04), `lab2_fit_novel_comparison.png` (L2-05), `lab2_bug_novel_comparison.png` (L2-07), `lab2_sigma_init_mse_curves.png` (L2-08).
+    - **Tangkapan Layar Web AR (Playwright Headless Chromium):** `lab3_ar_overview.png` (L3-01), `lab3_infopanel_en.png` (L3-02), `lab3_infopanel_id.png` (L3-03), `lab3_quizmode.png` (L3-04), `lab3_occlusion_pair.png` (L3-05).
+    - **Tangkapan Layar Terminal PowerShell Riil:** L1-02, L1-04, L2-01, L2-02, L2-03, L2-06, L2-09, L3-09, L3-11.
+- `decision_log.md`:
+  - Menambahkan entri DL-013 yang mendefinisikan batasan otomasi skrip vs foto fisik mandiri pengguna demi integritas akademik viva.
